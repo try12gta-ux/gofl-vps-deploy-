@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GOFL VPS Deploy</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="glow"></div>
+  <main class="shell">
+    <header><div class="brand"><span class="mark">G</span><div><b>GOFL</b><small>VPS DEPLOY</small></div></div><button id="logout" class="ghost hidden">Log out</button></header>
+    <section id="login" class="login card">
+      <p class="eyebrow">CONTROL CENTER</p><h1>Welcome back.</h1><p class="muted">Sign in to manage your GOFL deployments.</p>
+      <form id="loginForm"><label>Username<input name="username" autocomplete="username" required value="admin"></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="primary">Sign in <span>→</span></button><p id="loginError" class="error"></p></form>
+    </section>
+    <section id="dashboard" class="hidden">
+      <div class="welcome"><div><p class="eyebrow">OVERVIEW</p><h1>Deployments</h1><p class="muted">Your control room, in one place.</p></div><span class="status"><i></i> PANEL ONLINE</span></div>
+      <div class="stats"><article class="card"><small>PLATFORM</small><strong>Railway</strong><span class="muted">App hosting</span></article><article class="card"><small>DEPLOY MODE</small><strong>API-ready</strong><span class="muted">Project services</span></article><article class="card"><small>SECURITY</small><strong>Protected</strong><span class="muted">Admin session</span></article></div>
+      <div class="grid">
+        <article class="card"><p class="eyebrow">NEW DEPLOYMENT</p><h2>Create service from GitHub</h2><p class="muted">Connect a bot's GitHub repository to create a Railway service.</p><form id="createForm"><label>Service name<input name="name" placeholder="my-discord-bot" required maxlength="31"></label><label>GitHub repository<input name="repo" placeholder="username/repository" required></label><button class="primary">Create Railway service <span>→</span></button><p id="createResult" class="muted"></p></form></article>
+        <article class="card"><div class="section-head"><div><p class="eyebrow">RAILWAY PROJECT</p><h2>Services</h2></div><button id="refresh" class="ghost">Refresh ↻</button></div><div id="services" class="service-list"><p class="muted">Loading services…</p></div></article>
+        <article class="card"><p class="eyebrow">UPLOAD AREA</p><h2>Stage bot ZIP</h2><p class="muted">Upload a ZIP for staging. This demo does not execute uploaded code.</p><form id="uploadForm"><label class="drop"> <input type="file" name="archive" accept=".zip" required><span>Choose a .zip file</span></label><button class="primary">Upload ZIP <span>↑</span></button><p id="uploadResult" class="muted"></p></form></article>
+      </div>
+      <article class="card note"><b>Next integration step</b><p class="muted">Connect a controlled build/deploy workflow for each bot service. Do not run untrusted uploaded code inside this web process or expose your Railway token in browser JavaScript.</p></article>
+    </section>
+    <footer>GOFL VPS DEPLOY <span>•</span> Built for Railway</footer>
+  </main><script src="/app.js"></script>
+</body></html>

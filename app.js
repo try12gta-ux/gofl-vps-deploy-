@@ -1,0 +1,12 @@
+const $=s=>document.querySelector(s);
+async function api(url,options={}){const r=await fetch(url,{...options,headers:{...(options.body instanceof FormData?{}:{"Content-Type":"application/json"}),...(options.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"Request failed");return d}
+function show(authed){$("#login").classList.toggle("hidden",authed);$("#dashboard").classList.toggle("hidden",!authed);$("#logout").classList.toggle("hidden",!authed);if(authed)loadServices()}
+async function check(){try{const d=await api("/api/me");show(d.authenticated)}catch{show(false)}}
+$("#loginForm").addEventListener("submit",async e=>{e.preventDefault();$("#loginError").textContent="";const f=new FormData(e.target);try{await api("/api/login",{method:"POST",body:JSON.stringify({username:f.get("username"),password:f.get("password")})});e.target.reset();show(true)}catch(err){$("#loginError").textContent=err.message}});
+$("#logout").addEventListener("click",async()=>{await api("/api/logout",{method:"POST"});show(false)});
+async function loadServices(){const el=$("#services");el.innerHTML='<p class="muted">Loading…</p>';try{const d=await api("/api/services");if(!d.configured){el.innerHTML='<p class="muted">Add Railway project and environment IDs in Variables to list services.</p>';return}el.innerHTML=d.services.length?d.services.map(s=>`<div class="service"><b>${escapeHtml(s.name)}</b><small>${escapeHtml(s.id)}</small></div>`).join(""):'<p class="muted">No services found.</p>'}catch(e){el.textContent=e.message}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("#refresh").addEventListener("click",loadServices);
+$("#createForm").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.target);$("#createResult").textContent="Creating…";try{const d=await api("/api/services",{method:"POST",body:JSON.stringify({name:f.get("name"),repo:f.get("repo")})});$("#createResult").textContent=`Created ${d.service.name} (${d.service.id}).`;e.target.reset();loadServices()}catch(err){$("#createResult").textContent=err.message}});
+$("#uploadForm").addEventListener("submit",async e=>{e.preventDefault();const fd=new FormData(e.target);$("#uploadResult").textContent="Uploading…";try{const d=await api("/api/upload",{method:"POST",body:fd});$("#uploadResult").textContent=d.message+" File: "+d.filename;e.target.reset()}catch(err){$("#uploadResult").textContent=err.message}});
+check();
